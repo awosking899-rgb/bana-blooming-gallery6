@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f1e5">
+<title>BANA — حديقة الأمنيات</title>
+<style>
+  :root{
+    --cream:#f5f1e5; --sage:#78866b; --deep:#344632;
+    --pink:#e9a9b7; --pink2:#f5c8cf; --gold:#d8b96e;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100svh; overflow-x:hidden;
+    display:flex; align-items:center; justify-content:center;
+    padding:24px 16px; color:var(--deep);
+    background:
+      radial-gradient(ellipse at 15% 15%,rgba(233,169,183,.22),transparent 38%),
+      radial-gradient(ellipse at 90% 85%,rgba(120,134,107,.18),transparent 42%),
+      var(--cream);
+    font-family:Georgia,"Noto Naskh Arabic",serif;
+  }
+  .page{width:min(100%,520px); text-align:center; position:relative}
+  .eyebrow{font:11px/1.6 Georgia,serif; letter-spacing:4px; color:#8b927b; direction:ltr}
+  h1{font-size:clamp(34px,9vw,52px); letter-spacing:5px; margin:7px 0 2px; color:#40513b; direction:ltr}
+  .subtitle{font-size:17px;color:#7d806e;margin:8px 0 26px}
+  .garden{
+    min-height:430px; border:1px solid rgba(120,134,107,.22);
+    border-radius:34px; background:rgba(255,255,255,.38);
+    box-shadow:0 18px 55px rgba(74,77,53,.08), inset 0 0 35px rgba(255,255,255,.45);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:30px 18px; position:relative; overflow:hidden;
+  }
+  .glow{position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(233,169,183,.17);filter:blur(30px);top:85px}
+  .flower-button{
+    border:0;background:transparent;cursor:pointer;padding:20px;position:relative;
+    width:230px;height:250px;display:grid;place-items:center;z-index:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .flower{width:190px;height:190px;position:relative;transform:scale(.92);transition:transform .6s ease}
+  .petal{
+    position:absolute;width:62px;height:91px;left:64px;top:5px;
+    transform-origin:31px 90px;
+    border-radius:52% 52% 44% 44%;
+    background:linear-gradient(145deg,#f8d6dc,#e9a9b7 68%,#d98f9f);
+    border:1px solid rgba(169,103,119,.22);
+    box-shadow:inset 4px 5px 10px rgba(255,255,255,.55),0 4px 9px rgba(125,80,82,.08);
+    transition:transform .8s cubic-bezier(.2,.8,.2,1), filter .8s;
+  }
+  .petal:nth-child(1){transform:rotate(0deg) scale(.88)}
+  .petal:nth-child(2){transform:rotate(60deg) scale(.88)}
+  .petal:nth-child(3){transform:rotate(120deg) scale(.88)}
+  .petal:nth-child(4){transform:rotate(180deg) scale(.88)}
+  .petal:nth-child(5){transform:rotate(240deg) scale(.88)}
+  .petal:nth-child(6){transform:rotate(300deg) scale(.88)}
+  .center{
+    position:absolute;left:75px;top:75px;width:40px;height:40px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fff0b9,#e3bd68 60%,#c99d4e);
+    border:2px solid rgba(255,255,255,.75);box-shadow:0 2px 8px #b48d4b55;
+    transition:transform .5s;
+  }
+  .stem{position:absolute;width:7px;height:90px;background:linear-gradient(90deg,#617b58,#9bad7a);border-radius:10px;left:91px;top:155px;z-index:-1;transform:rotate(4deg)}
+  .leaf{position:absolute;width:48px;height:24px;background:linear-gradient(135deg,#9bad7a,#58734f);border-radius:100% 0 100% 0;top:205px;left:99px;transform:rotate(-22deg)}
+  .leaf.left{left:48px;top:218px;transform:scaleX(-1) rotate(-22deg)}
+  .flower-button.open .flower{transform:scale(1.05)}
+  .flower-button.open .petal:nth-child(1){transform:rotate(0deg) translateY(-12px) scale(1)}
+  .flower-button.open .petal:nth-child(2){transform:rotate(60deg) translateY(-12px) scale(1)}
+  .flower-button.open .petal:nth-child(3){transform:rotate(120deg) translateY(-12px) scale(1)}
+  .flower-button.open .petal:nth-child(4){transform:rotate(180deg) translateY(-12px) scale(1)}
+  .flower-button.open .petal:nth-child(5){transform:rotate(240deg) translateY(-12px) scale(1)}
+  .flower-button.open .petal:nth-child(6){transform:rotate(300deg) translateY(-12px) scale(1)}
+  .flower-button.open .center{transform:scale(1.12)}
+  .hint{font-size:14px;color:#8b927b;margin:3px 0 0;z-index:1}
+  .wish{
+    min-height:74px;max-width:390px;margin:8px auto 0;padding:10px 12px;
+    font-size:21px;line-height:1.8;color:#56664e;opacity:0;transform:translateY(10px);
+    transition:opacity .5s,transform .5s;z-index:1
+  }
+  .wish.show{opacity:1;transform:translateY(0)}
+  .counter{font:11px Georgia,serif;letter-spacing:2px;color:#a1a18d;margin-top:12px;direction:ltr}
+  .reset{margin-top:20px;border:0;background:transparent;color:#78866b;text-decoration:underline;text-underline-offset:5px;font:16px inherit;cursor:pointer;padding:8px}
+  .footer{font:10px Georgia,serif;letter-spacing:3px;color:#a3a18e;margin-top:25px;direction:ltr}
+  .sparkle{position:absolute;color:#d4b56e;opacity:.65;font-size:18px;animation:float 4s ease-in-out infinite}
+  .s1{top:18%;left:12%}.s2{top:33%;right:9%;animation-delay:1s}.s3{bottom:17%;left:16%;animation-delay:2s}
+  @keyframes float{50%{transform:translateY(-10px) rotate(15deg);opacity:1}}
+  @media(max-height:700px){.garden{min-height:390px}.flower-button{height:220px}.flower{transform:scale(.82)}.flower-button.open .flower{transform:scale(.94)}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="eyebrow">A SMALL GARDEN FOR YOU</div>
+  <h1>BANA</h1>
+  <p class="subtitle">بعض الأمنيات تشبه الورد… تكبر بالاهتمام 🌷</p>
+  <section class="garden" aria-label="حديقة الأمنيات">
+    <span class="sparkle s1">✧</span><span class="sparkle s2">✦</span><span class="sparkle s3">✧</span>
+    <div class="glow"></div>
+    <button class="flower-button" id="flowerButton" aria-label="افتحي الوردة">
+      <div class="flower" aria-hidden="true">
+        <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+        <span class="center"></span>
+      </div>
+      <span class="stem"></span><span class="leaf"></span><span class="leaf left"></span>
+    </button>
+    <p class="hint" id="hint">اضغطي على الوردة لتتفتح</p>
+    <div class="wish" id="wish" aria-live="polite"></div>
+    <div class="counter" id="counter">A WISH WAITING TO BLOOM</div>
+  </section>
+  <button class="reset" id="resetButton">ابدئي من جديد</button>
+  <div class="footer">MADE WITH CARE · FOR BANA</div>
+</main>
+<script>
+const wishes = [
+  "أتمنى لك أيامًا خفيفة، مليئة بالأشياء التي تحبينها.",
+  "أتمنى أن تجدي في كل يوم سببًا صغيرًا يفرح قلبك.",
+  "أتمنى أن تتحول أحلامك الجميلة إلى أشياء تعيشينها.",
+  "أتمنى أن تبقى ضحكتك حاضرة حتى في الأيام العادية.",
+  "أتمنى لك راحة بال تشبه هدوء حديقة بعد المطر.",
+  "وأتمنى أن تحمل لك الأيام القادمة مفاجآت أجمل مما تتوقعين."
+];
+let index = -1;
+const button = document.getElementById("flowerButton");
+const wish = document.getElementById("wish");
+const hint = document.getElementById("hint");
+const counter = document.getElementById("counter");
+
+function bloom(){
+  index = (index + 1) % wishes.length;
+  button.classList.remove("open");
+  wish.classList.remove("show");
+  hint.textContent = "وردة جديدة… وأمنية جديدة";
+  window.setTimeout(() => {
+    button.classList.add("open");
+    wish.textContent = wishes[index];
+    wish.classList.add("show");
+    counter.textContent = `WISH ${String(index+1).padStart(2,"0")} / ${String(wishes.length).padStart(2,"0")}`;
+    hint.textContent = "اضغطي مرة ثانية لاكتشاف أمنية أخرى";
+  }, 220);
+}
+function reset(){
+  index = -1;
+  button.classList.remove("open");
+  wish.classList.remove("show");
+  wish.textContent = "";
+  hint.textContent = "اضغطي على الوردة لتتفتح";
+  counter.textContent = "A WISH WAITING TO BLOOM";
+}
+button.addEventListener("click", bloom);
+document.getElementById("resetButton").addEventListener("click", reset);
+</script>
+</body>
+</html>
